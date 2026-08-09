@@ -1,7 +1,7 @@
 # CareerForge OS
 
 **Version:** 0.1.0-alpha  
-**Status:** Sprint 3 Active  
+**Status:** Sprint 4 Active  
 **Purpose:** CareerForge OS is an AI-native Career Intelligence Operating System for explainable, truth-first professional intelligence.
 
 CareerForge OS is not a resume generator. It is a model-agnostic open-source ecosystem for career intelligence, including resume intelligence, ATS intelligence, recruiter intelligence, LinkedIn intelligence, cover letter intelligence, interview intelligence, career coaching, skill-gap analysis, Career DNA, Career Twin, knowledge graph, enterprise APIs, AI agents, SDKs, and a plugin marketplace.
@@ -48,6 +48,7 @@ CareerForge OS uses Specification Driven Development:
 - **Sprint 1:** Career Kernel specification, contracts, and validation model.
 - **Sprint 2:** Career Ontology specification, schemas, and validation model.
 - **Sprint 3:** Resume Intelligence specification.
+- **Sprint 4:** ATS and Recruiter Intelligence quality gates and scoring specifications.
 
 ## Model Agnosticism
 
@@ -101,4 +102,4 @@ MIT License. See [LICENSE](LICENSE).
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 0.1.0-alpha | 2026-07-14 | Initial Sprint 0 README; Sprint 3 status activated. |
+| 0.1.0-alpha | 2026-07-14 | Initial Sprint 0 README; Sprint 4 status activated. |

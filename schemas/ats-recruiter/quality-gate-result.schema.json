@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerforge.dev/schemas/ats-recruiter/quality-gate-result.schema.json",
+  "title": "ATSRecruiterQualityGateResult",
+  "description": "Provider-neutral quality gate result for ATS and recruiter scorecards reviewed by the Career Kernel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "gate_result_id", "gate_name", "status", "reviewed_scorecard_ids", "reviewed_artifact_ids", "blocking_finding_ids", "explanation"],
+  "properties": {
+    "schema_version": { "const": "careerforge.ats_recruiter.v0.1" },
+    "gate_result_id": { "type": "string", "minLength": 1, "pattern": "^quality-gate:[A-Za-z0-9._-]+$" },
+    "gate_name": { "enum": ["ats_readability", "recruiter_readiness", "truthfulness", "provenance", "combined_resume_approval"] },
+    "status": { "enum": ["pass", "warn", "block"] },
+    "reviewed_scorecard_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "^scorecard:[A-Za-z0-9._-]+$" }
+    },
+    "reviewed_artifact_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "^[a-z-]+:[A-Za-z0-9._-]+$" }
+    },
+    "blocking_finding_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "pattern": "^finding:[A-Za-z0-9._-]+$" }
+    },
+    "explanation": { "type": "string", "minLength": 1 },
+    "next_actions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "block" } } },
+      "then": { "properties": { "blocking_finding_ids": { "minItems": 1 } } }
+    }
+  ]
+}

@@ -71,6 +71,11 @@ All notable changes to CareerForge OS will be documented in this file.
 - Added provider-neutral ResumeSection and ResumeRecommendation JSON Schemas.
 - Added schema validation tests for Resume provenance, source references, explanations, and provider neutrality.
 
+- Started Sprint 4 by adding the ATS and Recruiter Intelligence specification package.
+- Added Sprint 4 ATS and Recruiter Intelligence PRD and RFC drafts.
+- Added provider-neutral ATSRecruiterScorecard and ATSRecruiterQualityGateResult JSON Schemas.
+- Added schema validation tests for ATS and Recruiter scorecards, quality gates, explanations, evidence references, and provider neutrality.
+
 
 ## Revision History
 

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerforge.dev/schemas/ats-recruiter/scorecard.schema.json",
+  "title": "ATSRecruiterScorecard",
+  "description": "Provider-neutral ATS or recruiter scorecard for reviewing resume artifacts without fabricating facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scorecard_id", "scorecard_type", "reviewed_artifact_ids", "target_context", "dimensions", "findings", "summary"],
+  "properties": {
+    "schema_version": { "const": "careerforge.ats_recruiter.v0.1" },
+    "scorecard_id": { "type": "string", "minLength": 1, "pattern": "^scorecard:[A-Za-z0-9._-]+$" },
+    "scorecard_type": { "enum": ["ats", "recruiter", "combined"] },
+    "reviewed_artifact_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "^[a-z-]+:[A-Za-z0-9._-]+$" }
+    },
+    "target_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role_title", "seniority", "context_source"],
+      "properties": {
+        "role_title": { "type": "string", "minLength": 1 },
+        "seniority": { "type": "string", "minLength": 1 },
+        "context_source": { "enum": ["user_provided", "job_description", "external_context"] }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "score", "max_score", "rationale"],
+        "properties": {
+          "dimension": { "enum": ["parseability", "keyword_alignment", "structure", "required_field_coverage", "clarity", "relevance", "impact", "chronology", "seniority_fit", "credibility_risk"] },
+          "score": { "type": "number", "minimum": 0 },
+          "max_score": { "type": "number", "exclusiveMinimum": 0 },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall_score", "max_score", "status", "explanation"],
+      "properties": {
+        "overall_score": { "type": "number", "minimum": 0 },
+        "max_score": { "type": "number", "exclusiveMinimum": 0 },
+        "status": { "enum": ["pass", "warn", "block"] },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "severity", "category", "rationale", "evidence_refs", "remediation"],
+      "properties": {
+        "finding_id": { "type": "string", "minLength": 1, "pattern": "^finding:[A-Za-z0-9._-]+$" },
+        "severity": { "enum": ["info", "warning", "blocking"] },
+        "category": { "enum": ["parseability", "keyword_gap", "structure", "truthfulness", "provenance", "clarity", "relevance", "impact", "chronology", "credibility"] },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "pattern": "^[a-z-]+:[A-Za-z0-9._-]+$" }
+        },
+        "remediation": { "type": "string", "minLength": 1 },
+        "requires_user_confirmation": { "type": "boolean" }
+      }
+    }
+  }
+}

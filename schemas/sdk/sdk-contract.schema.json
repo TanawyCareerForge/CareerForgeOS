@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerforge.dev/schemas/sdk/sdk-contract.schema.json",
+  "title": "SDKContract",
+  "description": "Provider-neutral SDK contract descriptor for CareerForge clients, adapters, and validation helpers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sdk_id", "package_name", "supported_languages", "transports", "schema_namespaces", "validation_entry_points", "kernel_invocation", "compatibility_policy"],
+  "properties": {
+    "schema_version": { "const": "careerforge.sdk.v0.1" },
+    "sdk_id": { "type": "string", "minLength": 1, "pattern": "^sdk:[A-Za-z0-9._-]+$" },
+    "package_name": { "type": "string", "minLength": 1 },
+    "supported_languages": { "type": "array", "minItems": 1, "items": { "enum": ["typescript", "python", "go", "rust", "java"] } },
+    "transports": { "type": "array", "minItems": 1, "items": { "enum": ["in_process", "http", "message_queue"] } },
+    "schema_namespaces": { "type": "array", "minItems": 1, "items": { "enum": ["kernel", "ontology", "resume", "ats_recruiter", "agents", "sdk"] } },
+    "validation_entry_points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry_point" } },
+    "kernel_invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uses_kernel_requests", "requires_approved_outputs"],
+      "properties": {
+        "uses_kernel_requests": { "const": true },
+        "requires_approved_outputs": { "const": true }
+      }
+    },
+    "compatibility_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_schema_version", "additive_changes_only", "deprecation_notice_days"],
+      "properties": {
+        "minimum_schema_version": { "type": "string", "minLength": 1 },
+        "additive_changes_only": { "const": true },
+        "deprecation_notice_days": { "type": "integer", "minimum": 30 }
+      }
+    }
+  },
+  "$defs": {
+    "entry_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "validates_schema_refs", "returns_structured_errors"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "validates_schema_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+        "returns_structured_errors": { "const": true }
+      }
+    }
+  }
+}

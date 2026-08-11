@@ -1,0 +1,34 @@
+{
+  "schema_version": "careerforge.agents.v0.1",
+  "agent_id": "agent:resume-review",
+  "display_name": "Resume Review Agent",
+  "owner": {
+    "name": "CareerForge Maintainers",
+    "contact": "maintainers@careerforge.dev"
+  },
+  "capabilities": [
+    {
+      "capability_id": "capability:review-resume-artifact",
+      "description": "Review a resume artifact and propose ATS or recruiter findings for Kernel approval.",
+      "input_schema_refs": ["https://careerforge.dev/schemas/resume/resume-section.schema.json"],
+      "output_schema_refs": ["https://careerforge.dev/schemas/ats-recruiter/scorecard.schema.json"],
+      "required_permissions": ["permission:resume-read", "permission:quality-gate-request"],
+      "required_quality_gates": ["quality-gate:truthfulness", "quality-gate:provenance"]
+    }
+  ],
+  "kernel_event_contract": {
+    "receives": ["kernel.task.assigned", "kernel.approval.granted"],
+    "emits": ["agent.task.accepted", "agent.output.proposed", "agent.validation.requested"],
+    "requires_kernel_approval": true
+  },
+  "permissions": [
+    { "permission_id": "permission:resume-read", "scope": "resume_read", "access": "read" },
+    { "permission_id": "permission:quality-gate-request", "scope": "quality_gate_request", "access": "request_validation" }
+  ],
+  "quality_gates": ["quality-gate:truthfulness", "quality-gate:provenance"],
+  "audit": {
+    "logs_kernel_events": true,
+    "records_schema_refs": true,
+    "records_explanations": true
+  }
+}

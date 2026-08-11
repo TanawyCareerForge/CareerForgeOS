@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerforge.dev/schemas/agents/agent-manifest.schema.json",
+  "title": "AgentManifest",
+  "description": "Provider-neutral manifest for a CareerForge agent invoked only through the Career Kernel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "agent_id", "display_name", "owner", "capabilities", "kernel_event_contract", "permissions", "quality_gates", "audit"],
+  "properties": {
+    "schema_version": { "const": "careerforge.agents.v0.1" },
+    "agent_id": { "type": "string", "minLength": 1, "pattern": "^agent:[A-Za-z0-9._-]+$" },
+    "display_name": { "type": "string", "minLength": 1 },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "contact"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "contact": { "type": "string", "minLength": 1 }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "kernel_event_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receives", "emits", "requires_kernel_approval"],
+      "properties": {
+        "receives": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["kernel.task.assigned", "kernel.validation.requested", "kernel.approval.granted"] }
+        },
+        "emits": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["agent.task.accepted", "agent.output.proposed", "agent.validation.requested", "agent.task.failed"] }
+        },
+        "requires_kernel_approval": { "const": true }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/permission" }
+    },
+    "quality_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "^quality-gate:[A-Za-z0-9._-]+$" }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logs_kernel_events", "records_schema_refs", "records_explanations"],
+      "properties": {
+        "logs_kernel_events": { "const": true },
+        "records_schema_refs": { "const": true },
+        "records_explanations": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "description", "input_schema_refs", "output_schema_refs", "required_permissions", "required_quality_gates"],
+      "properties": {
+        "capability_id": { "type": "string", "minLength": 1, "pattern": "^capability:[A-Za-z0-9._-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "input_schema_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+        "output_schema_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+        "required_permissions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "required_quality_gates": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "pattern": "^quality-gate:[A-Za-z0-9._-]+$" } }
+      }
+    },
+    "permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["permission_id", "scope", "access"],
+      "properties": {
+        "permission_id": { "type": "string", "minLength": 1, "pattern": "^permission:[A-Za-z0-9._-]+$" },
+        "scope": { "enum": ["kernel_task", "ontology_read", "resume_read", "resume_propose", "scorecard_read", "quality_gate_request"] },
+        "access": { "enum": ["read", "propose", "request_validation"] }
+      }
+    }
+  },
+  "not": { "required": ["peer_channels"] }
+}

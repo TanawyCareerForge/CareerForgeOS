@@ -76,6 +76,12 @@ All notable changes to CareerForge OS will be documented in this file.
 - Added provider-neutral ATSRecruiterScorecard and ATSRecruiterQualityGateResult JSON Schemas.
 - Added schema validation tests for ATS and Recruiter scorecards, quality gates, explanations, evidence references, and provider neutrality.
 
+- Started Sprint 5 by adding the Agents and SDK specification package.
+- Added Sprint 5 Agents and SDK PRD and RFC drafts.
+- Added provider-neutral AgentManifest and SDKContract JSON Schemas.
+- Added reference agent manifest and SDK contract examples.
+- Added schema validation tests for Kernel-mediated agents, SDK validation entry points, compatibility policy, and provider neutrality.
+
 
 ## Revision History
 
